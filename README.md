@@ -1,78 +1,43 @@
-# ATLASSCORE — Website
+# ATLASSCORE Platform
 
-Sitio web oficial de **ATLASSCORE**, construido con [React](https://react.dev/), [TypeScript](https://www.typescriptlang.org/) y [Vite](https://vite.dev/).
+Monorepo del sitio oficial de ATLASSCORE. La interfaz y los servicios de negocio están separados para mantener límites de seguridad claros y permitir despliegues independientes.
 
-## Requisitos previos
+## Estructura
 
-- [Node.js](https://nodejs.org/) 20 o superior
-- npm 10 o superior (incluido con Node.js)
+```text
+ATLASSCORE-WEBSITE/
+├── frontend/                 # React 19 + TypeScript + Vite
+│   ├── public/
+│   ├── src/
+│   ├── package.json
+│   └── vite.config.ts
+├── backend/                  # Backend administrado con Supabase
+│   ├── docs/                 # Arquitectura y contratos de API
+│   └── supabase/
+│       ├── functions/        # Edge Functions TypeScript
+│       ├── migrations/       # Esquema SQL versionado
+│       └── tests/            # Pruebas de base de datos y permisos
+├── .env                      # Credenciales locales; nunca se versiona
+├── .env.example              # Plantilla segura
+└── package.json              # Scripts y workspaces del monorepo
+```
 
-## Puesta en marcha
-
-Instalar dependencias:
+## Comandos
 
 ```bash
 npm install
-```
-
-Levantar el entorno de desarrollo:
-
-```bash
 npm run dev
+npm run lint
+npm run build
 ```
 
-La aplicación quedará disponible en `http://localhost:5173`.
+Los comandos se ejecutan desde la raíz y delegan en `frontend/`. El backend se gestionará con Supabase CLI y migraciones versionadas.
 
-## Scripts disponibles
+## Seguridad
 
-| Script            | Descripción                                              |
-| ----------------- | --------------------------------------------------------- |
-| `npm run dev`     | Inicia el servidor de desarrollo con hot reload.           |
-| `npm run build`   | Compila TypeScript y genera el build de producción en `dist/`. |
-| `npm run preview` | Sirve localmente el build de producción para verificarlo.  |
-| `npm run lint`    | Ejecuta el linter ([oxlint](https://oxc.rs/docs/guide/usage/linter)) sobre el código fuente. |
+- Solo las variables con prefijo `VITE_` pueden llegar al navegador.
+- `SUPABASE_SECRET_KEY` y las credenciales privadas de EmailJS son exclusivas del backend.
+- Todas las tablas expuestas usarán Row Level Security.
+- Las operaciones administrativas se realizarán mediante funciones autenticadas.
 
-## Estructura del proyecto
-
-```
-ATLASSCORE-WEBSITE/
-├── public/                  # Archivos estáticos servidos tal cual (favicon, etc.)
-├── src/
-│   ├── assets/               # Imágenes, íconos y recursos estáticos importados en el código
-│   │   ├── images/
-│   │   └── icons/
-│   ├── components/
-│   │   ├── common/            # Componentes reutilizables (botones, tarjetas, inputs, etc.)
-│   │   └── layout/             # Componentes de estructura (Header, Footer, Layout)
-│   ├── pages/                   # Vistas/páginas de la aplicación
-│   ├── hooks/                    # Custom hooks de React
-│   ├── styles/                    # Estilos globales o compartidos adicionales
-│   ├── types/                      # Tipos e interfaces de TypeScript compartidos
-│   ├── utils/                       # Funciones utilitarias y helpers
-│   ├── App.tsx                       # Componente raíz de la aplicación
-│   ├── main.tsx                       # Punto de entrada de React
-│   └── index.css                       # Estilos base globales
-├── index.html                           # Plantilla HTML principal
-├── package.json
-├── tsconfig.json
-├── vite.config.ts
-└── README.md
-```
-
-## Tecnologías
-
-- **React 19** — librería para construir la interfaz de usuario.
-- **TypeScript** — tipado estático sobre JavaScript.
-- **Vite** — bundler y servidor de desarrollo.
-- **oxlint** — linter para mantener la calidad del código.
-
-## Convenciones de trabajo
-
-- Los componentes de estructura de página (header, footer, layout general) viven en `src/components/layout`.
-- Los componentes reutilizables sin lógica de negocio propia viven en `src/components/common`.
-- Cada página nueva se agrega en `src/pages` y se registra donde corresponda en el enrutamiento de la aplicación.
-- Los recursos estáticos (imágenes, íconos) se colocan en `src/assets`, salvo aquellos que deban servirse sin procesar, que van en `public/`.
-
-## Licencia
-
-Uso interno / privado — ATLASSCORE.
+Consulta [frontend/README.md](frontend/README.md) y [backend/README.md](backend/README.md) para las responsabilidades de cada aplicación.
