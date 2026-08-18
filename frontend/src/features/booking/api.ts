@@ -31,5 +31,9 @@ export async function createAppointment(input: BookingRequest) {
     headers: { apikey: config.publishableKey, 'Content-Type': 'application/json' },
     body: JSON.stringify(input),
   })
-  return parseResponse<{ appointment: AppointmentConfirmation }>(response)
+  return parseResponse<{
+    appointment: AppointmentConfirmation
+    notificationSent?: boolean
+    notifications?: { admin: boolean; client: boolean }
+  }>(response)
 }
