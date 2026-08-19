@@ -1,0 +1,2 @@
+-- Los horarios base se insertan en la migración inicial para mantener
+-- entornos locales y remotos exactamente sincronizados.
